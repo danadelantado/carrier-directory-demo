@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Carrier, CarrierEvaluation } from '../types';
 import { X, MessageSquare, Check, User, Calendar, Award, Plus, Sparkles, Trash2 } from 'lucide-react';
-import { PerformerLogo } from './PerformerLogo';
+import { EmpresaLogo } from './EmpresaLogo';
 import { useAuth } from '../context/AuthContext';
 
 interface CarrierEvaluationModalProps {
@@ -22,7 +22,7 @@ export const CarrierEvaluationModal: React.FC<CarrierEvaluationModalProps> = ({
   const { user } = useAuth();
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
 
-  const [evaluatorName, setEvaluatorName] = useState('Equipo Performer Logistics');
+  const [evaluatorName, setEvaluatorName] = useState('Equipo Demo');
   const [slaResponse, setSlaResponse] = useState(9);
   const [unitAvailability, setUnitAvailability] = useState(9);
   const [rateCompetitiveness, setRateCompetitiveness] = useState(9);
@@ -60,7 +60,7 @@ export const CarrierEvaluationModal: React.FC<CarrierEvaluationModalProps> = ({
     const newEvaluation: CarrierEvaluation = {
       id: `eval-${Date.now()}`,
       date: new Date().toISOString().split('T')[0],
-      evaluatorName: evaluatorName.trim() || 'Evaluador Performer',
+      evaluatorName: evaluatorName.trim() || 'Evaluador Demo',
       overallScore: computedAverage,
       criteriaScores: {
         slaResponse,
@@ -107,7 +107,7 @@ export const CarrierEvaluationModal: React.FC<CarrierEvaluationModalProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between p-5 bg-white border-b border-slate-100">
           <div className="flex items-center space-x-3">
-            <PerformerLogo size="sm" variant="dark" />
+            <EmpresaLogo size="sm" variant="dark" />
             <div className="h-6 w-px bg-slate-200" />
             <div>
               <h3 className="text-base font-black text-slate-900 flex items-center gap-2">
@@ -182,7 +182,7 @@ export const CarrierEvaluationModal: React.FC<CarrierEvaluationModalProps> = ({
                     required
                     value={evaluatorName}
                     onChange={(e) => setEvaluatorName(e.target.value)}
-                    placeholder="Ej. Operaciones Performer / Tráfico Aéreo"
+                    placeholder="Ej. Operaciones Empresa1 / Tráfico Aéreo"
                     className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-slate-900 font-medium focus:ring-2 focus:ring-[#310052] focus:outline-none"
                   />
                 </div>

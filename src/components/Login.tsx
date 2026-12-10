@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { PerformerLogo } from './PerformerLogo';
+import { EmpresaLogo } from './EmpresaLogo';
 import { supabase } from '../supabaseClient';
 
 export const Login: React.FC<{
@@ -68,7 +68,7 @@ if (data?.user) {
       <div className="max-w-md w-full bg-white rounded-3xl shadow-xl p-8 border border-slate-200">
         <div className="flex justify-center mb-6">
           <div className="bg-[#310052] p-4 rounded-xl">
-            <PerformerLogo size="lg" variant="light" />
+            <EmpresaLogo size="lg" variant="light" />
           </div>
         </div>
 

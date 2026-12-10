@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Carrier, TransportMode, ContactChannel, AltaEntity } from '../types';
 import { X, Upload, CheckCircle2, AlertTriangle, RefreshCw, Plus, Sparkles, FileText, ArrowRight, Layers, MessageSquare, Building } from 'lucide-react';
-import { PerformerLogo } from './PerformerLogo';
+import { EmpresaLogo } from './EmpresaLogo';
 
 interface CarrierBulkImportModalProps {
   isOpen: boolean;
@@ -34,7 +34,7 @@ export const CarrierBulkImportModal: React.FC<CarrierBulkImportModalProps> = ({
   onImportCarriers,
 }) => {
   const [inputText, setInputText] = useState('');
-  const [defaultAlta, setDefaultAlta] = useState<AltaEntity>('Performer');
+  const [defaultAlta, setDefaultAlta] = useState<AltaEntity>('Empresa1');
   const [defaultMode, setDefaultMode] = useState<TransportMode>('Terrestre');
   const [step, setStep] = useState<'input' | 'preview'>('input');
   const [parsedCandidates, setParsedCandidates] = useState<ParsedCandidate[]>([]);
@@ -96,19 +96,19 @@ export const CarrierBulkImportModal: React.FC<CarrierBulkImportModalProps> = ({
         mode = 'Terrestre';
       }
 
-      // Detect Alta (Performer vs Kosmos)
+      // Detect Alta (Empresa1 vs Empresa2)
       let altaEntity: AltaEntity = defaultAlta;
-      if (lowerLine.includes('ambos') || (lowerLine.includes('performer') && lowerLine.includes('kosmos'))) {
+      if (lowerLine.includes('ambos') || (lowerLine.includes('empresa1') && lowerLine.includes('empresa2'))) {
         altaEntity = 'Ambos';
-      } else if (lowerLine.includes('kosmos')) {
-        altaEntity = 'Kosmos';
-      } else if (lowerLine.includes('performer')) {
-        altaEntity = 'Performer';
+      } else if (lowerLine.includes('empresa2')) {
+        altaEntity = 'Empresa2';
+      } else if (lowerLine.includes('empresa1')) {
+        altaEntity = 'Empresa1';
       }
 
-      // If carrier is WCA, strictly set altaEntity to Performer
+      // If carrier is WCA, strictly set altaEntity
       if (mode === 'WCA') {
-        altaEntity = 'Performer';
+        altaEntity = 'Empresa1';
       }
 
       // Detect WhatsApp
@@ -179,7 +179,7 @@ export const CarrierBulkImportModal: React.FC<CarrierBulkImportModalProps> = ({
         // Modify existing without duplicating!
         const updated: Carrier = {
           ...cand.existingMatch,
-          altaEntity: cand.altaEntity || cand.existingMatch.altaEntity || 'Performer',
+          altaEntity: cand.altaEntity || cand.existingMatch.altaEntity || 'Empresa1',
           hasWhatsappGroup: cand.hasWhatsappGroup || cand.existingMatch.hasWhatsappGroup || false,
           whatsappGroup: cand.whatsappGroup || cand.existingMatch.whatsappGroup,
           email: cand.email || cand.existingMatch.email,
@@ -220,22 +220,22 @@ export const CarrierBulkImportModal: React.FC<CarrierBulkImportModalProps> = ({
   const loadExample = (type: 'terrestre' | 'aereo' | 'mixto') => {
     if (type === 'terrestre') {
       setInputText(
-        `Transportes MP, Terrestre, CDMX y AICM, Performer, Grupo WHA: MP Trafico, contacto@mp.mx\n` +
-        `Omega Transportes, Terrestre, Laredo y Monterrey, Kosmos, Grupo WHA: OMEGA Crossborder\n` +
-        `Fletes y Remolques del Norte, Terrestre, Monterrey a Nuevo Laredo, Performer, Grupo WhatsApp\n` +
-        `Transportes Especializados Azteca, Terrestre, Bajio y Manzanillo, Ambos, ventas@azteca.com`
+        `Transportes Norteño Demo, Terrestre, Nacional México (Monterrey / Saltillo / Nuevo Laredo), Empresa1, Grupo WHA: NORTEÑO DEMO, trafico@norteno-demo.example.com\n` +
+        `Fletes Bajío Express Demo, Terrestre, Bajío / Centro / Occidente, Empresa2, Grupo WHA: BAJIO EXPRESS\n` +
+        `Cargo Laredo Cross-Border Demo, Terrestre, USA - MEX, Empresa2, Grupo WhatsApp: LAREDO CROSS-BORDER\n` +
+        `Transportes Especializados ABC, Terrestre, Bajio y Manzanillo, Ambos, ventas@demo.com`
       );
     } else if (type === 'aereo') {
       setInputText(
-        `Sky Global Air, Aereo, AICM / Guadalajara / Monterrey, Performer, Grupo WHA: Sky Operaciones\n` +
-        `Aerotransportes del Centro, Aereo, AICM Toluca y Bajio, Kosmos, trafico@aerocentro.mx\n` +
-        `Express Cargo Fly, Aereo, Cobertura Nacional e Internacional, Ambos, grupo whatsapp activo`
+        `Aerocarga Horizonte Demo, Aereo, AICM y principales aeropuertos de México, Empresa1, Grupo WHA: AEROCARGA HORIZONTE\n` +
+        `Aerotransportes del Poniente, Aereo, AICM Toluca y Bajio, Empresa2, contactodemo@example.mx\n` +
+        `Express Cargo, Aereo, Cobertura Nacional e Internacional, Ambos, grupo whatsapp activo`
       );
     } else {
       setInputText(
-        `Transportes Loma, Terrestre, Manzanillo y Bajio, Performer, trafico@transferloma.com.mx\n` +
-        `Logistica Integral Kosmos, Terrestre, USA - MEX Laredo, Kosmos, Grupo WHA: Kosmos Laredo\n` +
-        `Global Alliance Freight, WCA, Europa y Asia, Ambos, Grupo WhatsApp: Global WCA`
+        `Transportes ABC, Terrestre, Manzanillo y Bajio, Empresa1, contaco@demo.mx\n` +
+        `Logistica Mixto, Terrestre, USA - MEX Laredo, Empresa2, Grupo WHA: Empresa2 Laredo\n` +
+        `Global Alliance ABC, WCA, Europa y Asia, Ambos, Grupo WhatsApp: Global ABC`
       );
     }
   };
@@ -287,25 +287,25 @@ export const CarrierBulkImportModal: React.FC<CarrierBulkImportModalProps> = ({
                   <div className="grid grid-cols-3 gap-2">
                     <button
                       type="button"
-                      onClick={() => setDefaultAlta('Performer')}
+                      onClick={() => setDefaultAlta('Empresa1')}
                       className={`py-2 px-3 rounded-xl font-bold text-xs transition border cursor-pointer ${
-                        defaultAlta === 'Performer'
+                        defaultAlta === 'Empresa1'
                           ? 'bg-[#310052] text-white border-[#310052] shadow-sm'
                           : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
                       }`}
                     >
-                      Performer
+                      Empresa1
                     </button>
                     <button
                       type="button"
-                      onClick={() => setDefaultAlta('Kosmos')}
+                      onClick={() => setDefaultAlta('Empresa2')}
                       className={`py-2 px-3 rounded-xl font-bold text-xs transition border cursor-pointer ${
-                        defaultAlta === 'Kosmos'
+                        defaultAlta === 'Empresa2'
                           ? 'bg-sky-700 text-white border-sky-700 shadow-sm'
                           : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
                       }`}
                     >
-                      Kosmos
+                      Empresa2
                     </button>
                     <button
                       type="button"
@@ -378,9 +378,9 @@ export const CarrierBulkImportModal: React.FC<CarrierBulkImportModalProps> = ({
                   value={inputText}
                   onChange={(e) => setInputText(e.target.value)}
                   placeholder="Ejemplo:
-Transportes MP, Terrestre, CDMX y AICM, Performer, Grupo WHA: MP Trafico
-Omega Transportes, Terrestre, Laredo y Monterrey, Kosmos, Grupo WHA: OMEGA
-Fletes y Remolques del Norte, Terrestre, Monterrey - Nuevo Laredo, Performer
+Transportes MP, Terrestre, CDMX y AICM, Empresa1, Grupo WHA: MP Trafico
+Omega Transportes, Terrestre, Laredo y Monterrey, Empresa2, Grupo WHA: OMEGA
+Fletes y Remolques del Norte, Terrestre, Monterrey - Nuevo Laredo, Empresa1
 Sky Global Air, Aereo, AICM y Guadalajara, Ambos, trafico@skyglobal.mx"
                   rows={8}
                   className="w-full p-3.5 bg-slate-50 focus:bg-white border border-slate-300 focus:border-[#310052] rounded-2xl font-mono text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#310052]/20 transition"
@@ -391,7 +391,7 @@ Sky Global Air, Aereo, AICM y Guadalajara, Ambos, trafico@skyglobal.mx"
                 <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                 <p>
                   <strong>Regla de no duplicación:</strong> Si un transporte ya existe en el catálogo (por coincidencia de nombre o razón social), 
-                  el sistema <strong>no creará un duplicado</strong>; en su lugar, actualizará su registro con la asignación a Performer/Kosmos y su estado de grupo de WhatsApp.
+                  el sistema <strong>no creará un duplicado</strong>; en su lugar, actualizará su registro con la asignación a Empresa1/Empresa2 y su estado de grupo de WhatsApp.
                 </p>
               </div>
             </div>
@@ -465,9 +465,9 @@ Sky Global Air, Aereo, AICM y Guadalajara, Ambos, trafico@skyglobal.mx"
                           <td className="py-2.5 px-3">
                             <span
                               className={`px-2 py-0.5 rounded text-[10px] font-bold border ${
-                                cand.altaEntity === 'Performer'
+                                cand.altaEntity === 'Empresa1'
                                   ? 'bg-purple-100 text-[#310052] border-purple-300'
-                                  : cand.altaEntity === 'Kosmos'
+                                  : cand.altaEntity === 'Empresa2'
                                   ? 'bg-sky-100 text-sky-900 border-sky-300'
                                   : 'bg-purple-900 text-[#D2E603] border-purple-900'
                               }`}

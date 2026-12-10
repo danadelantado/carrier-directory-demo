@@ -1,6 +1,6 @@
 import React from 'react';
 import { Truck, Plane, Ship, ShieldCheck, Zap, Globe, Plus, ExternalLink, Building2, MessageSquare, Upload } from 'lucide-react';
-import { PerformerLogo } from './PerformerLogo';
+import { EmpresaLogo } from './EmpresaLogo';
 import { useAuth } from '../context/AuthContext';
 
 interface BrandHeroProps {
@@ -25,13 +25,13 @@ export const BrandHero: React.FC<BrandHeroProps> = ({
           {/* Top Brand Pill & Modes */}
           <div className="flex flex-wrap items-center gap-2.5">
             <a
-              href="https://www.performerlogistics.com.mx"
+              href="https://carrier-directory-demo.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-block hover:opacity-90 transition cursor-pointer"
-              title="Visitar sitio web oficial www.performerlogistics.com.mx"
+              title="Visitar sitio web oficial"
             >
-              <PerformerLogo size="md" variant="dark" showTagline={true} />
+              <EmpresaLogo size="md" variant="dark" showTagline={true} />
             </a>
 
             <span className="hidden sm:inline text-slate-300">|</span>
@@ -56,7 +56,7 @@ export const BrandHero: React.FC<BrandHeroProps> = ({
               Directorio de Proveedores y Transportistas Logísticos
             </h1>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mt-1">
-              Consulta y gestión de transportistas dados de alta con <strong>Performer</strong> o <strong>Kosmos</strong>, grupos de WhatsApp activos, tipos de unidad, rutas frecuentes y coberturas.
+              Consulta y gestión de transportistas dados de alta con <strong>Empresa1</strong> o <strong>Empresa2</strong>, grupos de WhatsApp activos, tipos de unidad, rutas frecuentes y coberturas.
             </p>
           </div>
 
@@ -64,7 +64,7 @@ export const BrandHero: React.FC<BrandHeroProps> = ({
           <div className="flex flex-wrap items-center gap-4 pt-1 text-xs text-slate-600">
             <div className="flex items-center gap-1.5">
               <Building2 className="w-3.5 h-3.5 text-[#310052]" />
-              <span className="font-semibold text-slate-800">Alta Performer / Kosmos</span>
+              <span className="font-semibold text-slate-800">Alta Empresa1 / Empresa2</span>
             </div>
             <div className="flex items-center gap-1.5">
               <MessageSquare className="w-3.5 h-3.5 text-emerald-600" />
@@ -107,12 +107,12 @@ export const BrandHero: React.FC<BrandHeroProps> = ({
           )}
 
           <a
-            href="https://www.performerlogistics.com.mx"
+            href="https://carrier-directory-demo.vercel.app/"
             target="_blank"
             rel="noopener noreferrer"
             className="text-[11px] text-slate-500 hover:text-[#310052] flex items-center gap-1 transition"
           >
-            <span>performerlogistics.com.mx</span>
+            <span>tuempresa.com.mx</span>
             <ExternalLink className="w-3 h-3" />
           </a>
         </div>

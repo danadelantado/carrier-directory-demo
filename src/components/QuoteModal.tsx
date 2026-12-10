@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Carrier } from '../types';
 import { X, MessageSquare, Mail, Copy, Check, Clock, Globe, ExternalLink } from 'lucide-react';
-import { PerformerLogo } from './PerformerLogo';
+import { EmpresaLogo } from './EmpresaLogo';
 
 interface QuoteModalProps {
   carrier: Carrier | null;
@@ -143,7 +143,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ carrier, onClose }) => {
         {/* Header */}
         <div className="flex items-center justify-between p-4 sm:p-5 bg-white border-b border-slate-100">
           <div className="flex items-center space-x-3">
-            <PerformerLogo size="sm" variant="dark" />
+            <EmpresaLogo size="sm" variant="dark" />
             <div className="h-6 w-px bg-slate-200" />
             <div>
               <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">

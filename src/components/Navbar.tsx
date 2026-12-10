@@ -1,7 +1,7 @@
 import React from 'react';
 import { Truck, Globe, Layers, Plus, Download, RotateCcw, Search, Scale, Plane, Upload, Ship, ShieldCheck } from 'lucide-react';
 import { TransportMode } from '../types';
-import { PerformerLogo } from './PerformerLogo';
+import { EmpresaLogo } from './EmpresaLogo';
 import { useAuth } from '../context/AuthContext';
 
 interface NavbarProps {
@@ -50,13 +50,13 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Brand & Title */}
           <div className="flex items-center justify-between">
             <a
-              href="https://www.performerlogistics.com.mx"
+              href="https://carrier-directory-demo.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center space-x-3 hover:opacity-90 transition group cursor-pointer"
-              title="Ir a la página oficial www.performerlogistics.com.mx"
+              title="Ir a la página oficial"
             >
-              <PerformerLogo size="md" variant="dark" showTagline={true} />
+              <EmpresaLogo size="md" variant="dark" showTagline={true} />
             </a>
 
             {/* Mobile quick actions */}
@@ -246,14 +246,14 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* Company Website Link */}
           <a
-            href="https://www.performerlogistics.com.mx"
+            href="https://carrier-directory-demo.vercel.app/"
             target="_blank"
             rel="noopener noreferrer"
             className="hidden lg:flex items-center space-x-2 text-xs font-semibold text-[#310052] hover:text-[#431366] bg-slate-100 hover:bg-slate-200 px-3.5 py-1 rounded-full border border-slate-200 transition cursor-pointer"
-            title="Visitar sitio web oficial de Performer Logistics"
+            title="Visitar sitio web oficial"
           >
             <Globe className="w-3.5 h-3.5 text-[#310052]" />
-            <span>www.performerlogistics.com.mx</span>
+            <span>www.tuempresa.com</span>
           </a>
         </div>
 

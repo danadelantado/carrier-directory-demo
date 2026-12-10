@@ -143,16 +143,16 @@ export const CompareModal: React.FC<CompareModalProps> = ({
                       </span>
                       <span
                         className={`inline-block mt-0.5 font-bold px-2 py-0.5 rounded text-xs border ${
-                          carrier.altaEntity === 'Performer'
+                          carrier.altaEntity === 'Empresa1'
                             ? 'bg-purple-50 text-[#310052] border-purple-200'
-                            : carrier.altaEntity === 'Kosmos'
+                            : carrier.altaEntity === 'Empresa2'
                             ? 'bg-sky-50 text-sky-800 border-sky-200'
                             : carrier.altaEntity === 'Ambos'
                             ? 'bg-indigo-50 text-indigo-900 border-indigo-200'
                             : 'bg-slate-100 text-slate-700 border-slate-200'
                         }`}
                       >
-                        {carrier.altaEntity || 'Performer'}
+                        {carrier.altaEntity || 'Empresa1'}
                       </span>
                     </div>
 

@@ -33,7 +33,7 @@ export const CarrierCard: React.FC<CarrierCardProps> = ({
   const { user } = useAuth();
   const [copiedWcaId, setCopiedWcaId] = useState(false);
   const residence = getCarrierResidence(carrier);
-  const alta = carrier.altaEntity ?? 'Performer';
+  const alta = carrier.altaEntity ?? 'Empresa1';
   const hasWha = Boolean(carrier.hasWhatsappGroup || (carrier.whatsappGroup && carrier.whatsappGroup.trim().length > 0) || carrier.contactChannel === 'WhatsApp');
 
   const handleCopyWcaId = (e: React.MouseEvent) => {
@@ -141,7 +141,7 @@ export const CarrierCard: React.FC<CarrierCardProps> = ({
           </button>
         </div>
 
-        {/* Alta con: Performer / Kosmos / Ambos Selector */}
+        {/* Alta con: Empresa1 / Empresa2 / Ambos Selector */}
         <div className="mt-2.5 p-1.5 bg-slate-50 border border-slate-200/90 rounded-xl flex items-center justify-between gap-1.5">
           <div className="flex items-center space-x-1 min-w-0">
             <Building2 className="w-3.5 h-3.5 text-[#310052] shrink-0" />
@@ -154,31 +154,31 @@ export const CarrierCard: React.FC<CarrierCardProps> = ({
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
-                onToggleAlta?.(carrier.id, 'Performer');
+                onToggleAlta?.(carrier.id, 'Empresa1');
               }}
               className={`px-2 py-0.5 rounded-md transition cursor-pointer ${
-                alta === 'Performer'
+                alta === 'Empresa1'
                   ? 'bg-[#310052] text-white shadow-xs font-black'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
-              title="Registrado / Alta con Performer"
+              title="Registrado / Alta con Empresa1"
             >
-              Performer
+              Empresa1
             </button>
             <button
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
-                onToggleAlta?.(carrier.id, 'Kosmos');
+                onToggleAlta?.(carrier.id, 'Empresa2');
               }}
               className={`px-2 py-0.5 rounded-md transition cursor-pointer ${
-                alta === 'Kosmos'
+                alta === 'Empresa2'
                   ? 'bg-sky-700 text-white shadow-xs font-black'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
-              title="Registrado / Alta con Kosmos"
+              title="Registrado / Alta con Empresa2"
             >
-              Kosmos
+              Empresa2
             </button>
             <button
               type="button"
@@ -191,7 +191,7 @@ export const CarrierCard: React.FC<CarrierCardProps> = ({
                   ? 'bg-linear-to-r from-[#310052] to-sky-800 text-[#D2E603] shadow-xs font-black'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
-              title="Registrado con Ambos (Performer y Kosmos)"
+              title="Registrado con Ambos (Empresa1 y Empresa2)"
             >
               Ambos
             </button>

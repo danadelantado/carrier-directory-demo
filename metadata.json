@@ -1,6 +1,6 @@
 {
-  "name": "Catálogo de Carriers - Performer Logistics",
-  "description": "Sistema de gestión y selección inteligente de transportistas terrestres, aéreos y marítimos de Performer Logistics según tiempo de respuesta y cobertura.",
+  "name": "Catálogo de Carriers - Demo",
+  "description": "Sistema de gestión y selección inteligente de transportistas terrestres, aéreos y marítimos según tiempo de respuesta y cobertura.",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"

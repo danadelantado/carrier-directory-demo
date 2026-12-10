@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Carrier, CarrierStation } from '../types';
 import { X, Truck, MapPin, Route, ShieldCheck, Mail, Globe, Clock, Star, MessageSquare, ExternalLink, Send, Copy, Check, Search, Building2, Phone, Trash2 } from 'lucide-react';
-import { PerformerLogo } from './PerformerLogo';
+import { EmpresaLogo } from './EmpresaLogo';
 import { useAuth } from '../context/AuthContext';
 
 interface CarrierServiceInfoModalProps {
@@ -79,7 +79,7 @@ const scoreColor = (score: number) =>
         {/* Header */}
         <div className="sticky top-0 bg-white/95 backdrop-blur-md px-6 py-4 border-b border-slate-100 flex items-center justify-between z-10">
           <div className="flex items-center space-x-3">
-            <PerformerLogo size="sm" variant="dark" />
+            <EmpresaLogo size="sm" variant="dark" />
             <div>
               <div className="flex items-center space-x-2 flex-wrap gap-y-1">
                 <h3 className="text-lg font-black text-slate-900 tracking-wide">{carrier.name}</h3>
@@ -134,16 +134,16 @@ const scoreColor = (score: number) =>
               <span className="text-[10px] text-slate-500 uppercase font-bold block">Alta Con</span>
               <span
                 className={`inline-block mt-0.5 font-bold px-2 py-0.5 rounded text-[11px] border ${
-                  carrier.altaEntity === 'Performer'
+                  carrier.altaEntity === 'Empresa1'
                     ? 'bg-purple-50 text-[#310052] border-purple-200'
-                    : carrier.altaEntity === 'Kosmos'
+                    : carrier.altaEntity === 'Empresa2'
                     ? 'bg-sky-50 text-sky-800 border-sky-200'
                     : carrier.altaEntity === 'Ambos'
                     ? 'bg-indigo-50 text-indigo-900 border-indigo-200'
                     : 'bg-slate-100 text-slate-700 border-slate-200'
                 }`}
               >
-                {carrier.altaEntity || 'Performer'}
+                {carrier.altaEntity || 'Empresa1'}
               </span>
             </div>
             <div>

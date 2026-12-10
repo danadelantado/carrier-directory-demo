@@ -60,7 +60,7 @@ export const CarrierTable: React.FC<CarrierTableProps> = ({
     } else if (sortField === 'mode') {
       result = a.mode.localeCompare(b.mode);
     } else if (sortField === 'altaEntity') {
-      result = (a.altaEntity || 'Performer').localeCompare(b.altaEntity || 'Performer');
+      result = (a.altaEntity || 'Empresa1').localeCompare(b.altaEntity || 'Empresa1');
     } else if (sortField === 'hasWhatsappGroup') {
       const aWha = a.hasWhatsappGroup || !!a.whatsappGroup ? 1 : 0;
       const bWha = b.hasWhatsappGroup || !!b.whatsappGroup ? 1 : 0;
@@ -174,7 +174,7 @@ export const CarrierTable: React.FC<CarrierTableProps> = ({
               sortedCarriers.map((carrier) => {
                 const isCompared = comparedCarrierIds.includes(carrier.id);
                 const residence = getCarrierResidence(carrier);
-                const alta = carrier.altaEntity ?? 'Performer';
+                const alta = carrier.altaEntity ?? 'Empresa1';
                 const hasWha = Boolean(carrier.hasWhatsappGroup || (carrier.whatsappGroup && carrier.whatsappGroup.trim().length > 0) || carrier.contactChannel === 'WhatsApp');
 
                 return (
@@ -273,32 +273,32 @@ export const CarrierTable: React.FC<CarrierTableProps> = ({
                       </div>
                     </td>
 
-                    {/* Alta Con: Performer / Kosmos / Ambos */}
+                    {/* Alta Con: Empresa1 / Empresa2 / Ambos */}
                     <td className="py-3 px-4 whitespace-nowrap">
                       <div className="flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200">
                         <button
                           type="button"
-                          onClick={() => onToggleAlta?.(carrier.id, 'Performer')}
+                          onClick={() => onToggleAlta?.(carrier.id, 'Empresa1')}
                           className={`px-1.5 py-0.5 rounded text-[10px] font-bold transition cursor-pointer ${
-                            alta === 'Performer'
+                            alta === 'Empresa1'
                               ? 'bg-[#310052] text-white shadow-xs'
                               : 'text-slate-600 hover:text-slate-900'
                           }`}
-                          title="Alta Performer"
+                          title="Alta Empresa1"
                         >
-                          Performer
+                          Empresa1
                         </button>
                         <button
                           type="button"
-                          onClick={() => onToggleAlta?.(carrier.id, 'Kosmos')}
+                          onClick={() => onToggleAlta?.(carrier.id, 'Empresa2')}
                           className={`px-1.5 py-0.5 rounded text-[10px] font-bold transition cursor-pointer ${
-                            alta === 'Kosmos'
+                            alta === 'Empresa2'
                               ? 'bg-sky-700 text-white shadow-xs'
                               : 'text-slate-600 hover:text-slate-900'
                           }`}
-                          title="Alta Kosmos"
+                          title="Alta Empresa2"
                         >
-                          Kosmos
+                          Empresa2
                         </button>
                         <button
                           type="button"

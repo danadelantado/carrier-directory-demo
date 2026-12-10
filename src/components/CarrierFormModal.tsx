@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Carrier, TransportMode, ContactChannel, GeographicRegion, AltaEntity } from '../types';
 import { X, Save, ShieldAlert, Truck, MapPin, Route, ShieldCheck, Mail, Trash2, Building2, MessageSquare, CalendarDays } from 'lucide-react';
-import { PerformerLogo } from './PerformerLogo';
+import { EmpresaLogo } from './EmpresaLogo';
 import { supabase } from '../supabaseClient';
 
 interface CarrierFormModalProps {
@@ -61,7 +61,7 @@ export const CarrierFormModal: React.FC<CarrierFormModalProps> = ({
   const [name, setName] = useState('');
   const [wcaId, setWcaId] = useState('');
   const [mode, setMode] = useState<TransportMode>('Terrestre');
-  const [altaEntity, setAltaEntity] = useState<AltaEntity>('Performer');
+  const [altaEntity, setAltaEntity] = useState<AltaEntity>('Empresa1');
   const [coverage, setCoverage] = useState('');
   const [location, setLocation] = useState('');
   const [address, setAddress] = useState('');
@@ -85,7 +85,7 @@ export const CarrierFormModal: React.FC<CarrierFormModalProps> = ({
       setName(carrierToEdit.name);
       setWcaId(carrierToEdit.wcaId || '');
       setMode(carrierToEdit.mode);
-      setAltaEntity(carrierToEdit.altaEntity || 'Performer');
+      setAltaEntity(carrierToEdit.altaEntity || 'Empresa1');
       setCoverage(carrierToEdit.coverage);
       setLocation(carrierToEdit.location || '');
       setAddress(carrierToEdit.address || '');
@@ -113,7 +113,7 @@ export const CarrierFormModal: React.FC<CarrierFormModalProps> = ({
       setName('');
       setWcaId('');
       setMode('Terrestre');
-      setAltaEntity('Performer');
+      setAltaEntity('Empresa1');
       setCoverage('USA - MEX');
       setLocation('');
       setAddress('');
@@ -233,14 +233,14 @@ export const CarrierFormModal: React.FC<CarrierFormModalProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between p-5 bg-white border-b border-slate-100">
           <div className="flex items-center space-x-3">
-            <PerformerLogo size="sm" variant="dark" />
+            <EmpresaLogo size="sm" variant="dark" />
             <div className="h-6 w-px bg-slate-200" />
             <div>
               <h3 className="text-base font-bold text-slate-900">
                 {carrierToEdit ? 'Editar Proveedor de Transporte' : 'Registrar Nuevo Proveedor'}
               </h3>
               <p className="text-xs text-slate-500">
-                Catálogo de proveedores y convenios logísticos (Performer / Kosmos)
+                Catálogo de proveedores y convenios logísticos (Empresa1 / Empresa2)
               </p>
             </div>
           </div>
@@ -255,7 +255,7 @@ export const CarrierFormModal: React.FC<CarrierFormModalProps> = ({
         {/* Form Body */}
         <form onSubmit={handleSubmit} className="p-5 overflow-y-auto space-y-4 text-xs">
           
-          {/* Alta con: Performer / Kosmos / Ambos */}
+          {/* Alta con: Empresa1 / Empresa2 / Ambos */}
           <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-2xl">
             <label className= "font-black text-slate-900 mb-2 flex items-center gap-1.5 uppercase tracking-wider text-[11px]">
               <Building2 className="w-4 h-4 text-[#310052]" />
@@ -264,25 +264,25 @@ export const CarrierFormModal: React.FC<CarrierFormModalProps> = ({
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               <button
                 type="button"
-                onClick={() => setAltaEntity('Performer')}
+                onClick={() => setAltaEntity('Empresa1')}
                 className={`py-2 px-3 rounded-xl font-bold text-xs transition border cursor-pointer ${
-                  altaEntity === 'Performer'
+                  altaEntity === 'Empresa1'
                     ? 'bg-[#310052] text-white border-[#310052] shadow-sm'
                     : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
                 }`}
               >
-                Performer
+                Empresa1
               </button>
               <button
                 type="button"
-                onClick={() => setAltaEntity('Kosmos')}
+                onClick={() => setAltaEntity('Empresa2')}
                 className={`py-2 px-3 rounded-xl font-bold text-xs transition border cursor-pointer ${
-                  altaEntity === 'Kosmos'
-                    ? 'bg-sky-700 text-white border-sky-700 shadow-sm'
+                  altaEntity === 'Empresa2'
+                    ? 'bg-[#310052] text-white border-[#310052] shadow-sm'
                     : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
                 }`}
               >
-                Kosmos
+                Empresa2
               </button>
               <button
                 type="button"
@@ -467,7 +467,7 @@ export const CarrierFormModal: React.FC<CarrierFormModalProps> = ({
                 </label>
                 <input
                   type="text"
-                  placeholder="Ej. PERFORMER - TRANSPORTES ABC o Grupo Cotizaciones"
+                  placeholder="Ej. EMPRESA1 - TRANSPORTES ABC o Grupo Cotizaciones"
                   value={whatsappGroup}
                   onChange={(e) => setWhatsappGroup(e.target.value)}
                   className="w-full px-3 py-2 bg-white border border-emerald-300 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"

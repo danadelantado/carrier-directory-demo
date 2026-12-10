@@ -47,7 +47,7 @@ export interface CarrierHub {
   type: 'Patio / Base' | 'Oficina Central' | 'Hub Aéreo' | 'Terminal Portuaria' | 'Punto Fronterizo' | string;
 }
 
-export type AltaEntity = 'Performer' | 'Kosmos' | 'Ambos' | 'Ninguno';
+export type AltaEntity = 'Empresa1' | 'Empresa2' | 'Ambos' | 'Ninguno';
 
 export interface CarrierStation {
   country: string;
@@ -67,7 +67,7 @@ export interface Carrier {
   coverage: string;
   contactChannel: ContactChannel;
   originalChannel: string; // 'WHA', 'CORREO', 'PAGINA', 'CORREO O PAGINA'
-  altaEntity?: AltaEntity; // 'Performer' | 'Kosmos' | 'Ambos' | 'Ninguno'
+  altaEntity?: AltaEntity; // 'Empresa1' | 'Empresa2' | 'Ambos' | 'Ninguno'
   hasWhatsappGroup?: boolean; // Indica si tenemos grupo de WhatsApp activo con el transportista
   responseTimeMinutes?: number; // Opcional / Evaluado en desempeño
   responseTimeLabel?: string; // Opcional / Evaluado en desempeño
